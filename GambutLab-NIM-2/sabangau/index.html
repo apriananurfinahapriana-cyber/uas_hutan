@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GambutLab · Sabangau</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/chart.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#simulator"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><path fill="#10614c" d="M20 1C16 10 2 17 4 27c3 16 29 16 32-1C37 17 26 10 20 1Z"/><path fill="none" stroke="white" stroke-width="2" d="M4 23q9-2 17 5t15 0M5 29q9-2 17 5M20 27q1-11 10-12M20 26Q18 17 11 17"/></svg>Gambut<span>Lab</span></a>
+<nav><a href="#simulator">Simulator</a><a href="#data">Data & Analisis</a><a href="#proyeksi">Proyeksi</a><a href="#metode">Metodologi</a></nav>
+<span class="location"><i data-icon="pin"></i>Sabangau, Kalteng</span>
+</div></header>
+<main class="wrap">
+<p id="loading" role="status">Membaca data Sabangau…</p>
+<div id="content" hidden>
+<section id="simulator">
+<div class="row intro"><div><div class="over">Simulasi “Bagaimana Jika”</div>
+<h1>Risiko kebakaran gambut</h1>
+<p>Geser kedua parameter untuk melihat perubahan tingkat risiko.</p></div>
+<button id="reset"><i data-icon="reset"></i>Atur ulang</button></div>
+<div class="grid">
+<article class="controls">
+<div class="row"><h2>Parameter simulasi</h2><span class="tag" id="origin"></span></div>
+<div class="slider">
+<div class="row"><label for="wt"><i data-icon="water"></i>Muka air tanah</label><output id="water" for="wt"></output></div>
+<input type="range" min="-1.2" max="0" step="0.001" id="wt">
+<div class="scale"><span>−1,2 m</span><span class="limit">Ambang −0,4 m</span><span>0 m</span></div>
+</div>
+<div class="slider">
+<div class="row"><label for="rf"><i data-icon="rain"></i>Curah hujan</label><output id="rain" for="rf"></output></div>
+<input type="range" min="0" max="0.15" step="0.0001" id="rf">
+<div class="scale"><span>0</span><span>0,15</span></div>
+</div>
+<small>Hujan memakai skala asli CSV karena satuannya tidak tercantum.</small>
+</article>
+<article class="scene" aria-live="polite">
+<div class="caption">Tingkat risiko</div>
+<strong id="level"></strong>
+<div id="meter"></div>
+<div class="advice"><b><i data-icon="shield"></i>Rekomendasi tindakan</b><div id="action"></div></div>
+</article>
+</div>
+<div class="row note"><span id="reason"></span><a href="#metode">Lihat aturan risiko →</a></div>
+</section>
+<section id="data" hidden>
+<div class="intro"><div class="over">Sabangau · 192 hari</div><h1>Data & analisis</h1><p id="summary"></p></div>
+</section>
+<article id="plot">
+<div class="row"><h2>Tren pengamatan</h2><div class="tools"><select id="variable" aria-label="Variabel grafik"></select><select id="method" aria-label="Metode imputasi"></select></div></div>
+<div class="legend"><span>Data asli</span><span>Hasil imputasi</span><span id="critical">Ambang −0,4 m</span></div>
+<div class="canvas"><canvas id="chart" aria-label="Grafik deret waktu sensor" role="img"></canvas></div>
+<div class="row"><small id="gaps"></small><a id="more" href="#data">Analisis lengkap →</a></div>
+</article>
+<section id="analysis" hidden>
+<article><div class="row"><h2>Evaluasi imputasi</h2><button id="random">Acak ulang</button></div>
+<p id="test"></p><div class="scroll"><table id="scores"></table></div>
+<small>RMSE yang lebih kecil menunjukkan galat lebih rendah pada sampel uji ini. Bandingkan dalam satu baris.</small></article>
+<article><div class="row"><h2>Pengamatan harian</h2><button id="export">Unduh CSV ↓</button></div>
+<p id="tableInfo"></p><label><input type="checkbox" id="missing"> Hanya hari dengan data hilang</label>
+<div class="scroll"><table id="rows"></table></div></article>
+</section>
+<section id="proyeksi" hidden>
+<div class="intro"><div class="over">Hari 193–196</div><h1>Proyeksi muka air tanah</h1><p>Empat hari setelah pengamatan terakhir. Nilai ini adalah perkiraan.</p></div>
+<article><h2>Tujuh hari terakhir dan empat hari ke depan</h2>
+<div class="legend"><span>Pengamatan</span><span>Proyeksi</span></div>
+<div class="canvas"><canvas id="forecast"></canvas></div>
+<div class="scroll"><table id="future"></table></div>
+<p>Kami menggunakan regresi linier tujuh hari agar tren terbaru tetap terlihat dan perubahan satu hari tidak mendominasi. Skenario slider tidak mengubah proyeksi. Hujan mendatang belum diketahui sehingga kelas dasar hanya memakai muka air.</p></article>
+</section>
+<section id="metode" hidden>
+<div class="intro"><div class="over">Panduan ilmiah</div><h1>Metodologi dan keterbatasan</h1></div>
+<article class="reading">
+<h2>Bagaimana risiko ditentukan?</h2>
+<p>Muka air tanah (WT) diukur relatif terhadap permukaan tanah. Nilai yang lebih negatif menunjukkan air yang lebih dalam. Ambang kritis −0,4 m mengacu pada PP No. 57 Tahun 2016 sesuai soal. Tabel menunjukkan kelas dasar sebelum penyesuaian hujan.</p>
+<div class="scroll"><table id="rules"></table></div>
+<p>Jika curah hujan ≥ 0,02 pada skala CSV, turunkan satu kelas, paling rendah tetap Rendah. Sebagai contoh, WT −0,70 m dengan hujan 0 masuk kelas Tinggi. Pada hujan 0,03 kelasnya menjadi Sedang. Batas −0,6 dan −0,8 m merupakan interval eksplorasi setiap 20 cm. Batas hujan 0,02 dipilih untuk membedakan hujan yang relatif besar dari banyak nilai mendekati nol. Aturan ini belum dikalibrasi terhadap kejadian kebakaran dan tidak menghitung PFVI.</p>
+<h2>Data dan pengisian nilai hilang</h2>
+<p>Berkas <a href="data/sabangau_sample.csv" download>sabangau_sample.csv</a> dari dosen mencakup 192 hari di Sabangau, Kalimantan Tengah. Karena tanggal kalender tidak tersedia, sumbu waktu menggunakan nomor hari. Kami mengasumsikan suhu dalam °C dan kelembapan tanah dalam persen. Nilai nol dipertahankan. Simulator dimulai dari hari terakhir, dengan angka tampilan dibulatkan. Skenario pengguna terpisah dari data sensor.</p>
+<p>Interpolasi linier menghubungkan dua pengamatan terdekat yang mengapit celah dengan garis lurus. Pada ujung deret, nilai terdekat digunakan. Rata-rata bergerak memakai pengamatan yang tersedia hingga tiga hari sebelum dan sesudah titik kosong. Bila jendela kosong, metode ini memakai interpolasi linier. Keduanya memakai data sesudah celah sehingga cocok untuk analisis historis.</p>
+<h2>Pengujian dan proyeksi</h2>
+<p>Untuk setiap variabel, aplikasi mengacak indeks yang diketahui dan menyembunyikan sekitar 10% tanpa pengembalian. Kedua metode diuji pada indeks yang sama. RMSE adalah akar rata-rata kuadrat selisih estimasi dan nilai asli. Hasil dapat berubah saat sampel diacak ulang. Celah acak belum tentu mewakili gangguan sensor beruntun.</p>
+<p>Regresi linier kuadrat terkecil memakai tujuh nilai WT terakhir setelah interpolasi linier. Dengan indeks 0 sampai 6, garis diteruskan ke indeks 7 sampai 10. Perubahan cuaca mendadak dan intervensi manusia dapat membuat tren tersebut meleset.</p>
+<h2>Batas penggunaan</h2><p><b>Aplikasi ini bukan alat peringatan resmi.</b> Hasil hanya untuk pembelajaran. Suhu, kelembapan, angin, dan sumber penyulutan tidak digunakan dalam klasifikasi. Verifikasi kondisi lapangan dan ikuti arahan instansi berwenang.</p>
+<h2>Rujukan</h2><p>Soal UAS Sistem Informasi Kehutanan, Politani Samarinda · Syam’ani (2025), Pemrosesan Citra Penginderaan Jauh Berbasis Python dan Google Earth Engine, Vol. 1, Bab III.D dan III.H · <a href="https://doi.org/10.1016/j.ecoinf.2025.103532">Mahdiyasa dkk. (2025)</a> · <a href="https://github.com/mellygsln/peatfr">peatfr</a> (acuan konsep).</p>
+</article></section>
+</div></main>
+<footer class="wrap">GambutLab · Data historis Sabangau · Simulasi edukatif, bukan peringatan resmi.</footer>
+</body></html>
